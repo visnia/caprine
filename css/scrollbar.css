@@ -57,3 +57,17 @@ html.catppuccin ::-webkit-scrollbar-track {
 html.catppuccin ::-webkit-scrollbar-track:hover {
 	background: var(--ctp-mantle);
 }
+
+/* Tokyo Night: the track matches the panels. */
+html.tokyo-night {
+	--caprine-scrollbar-track: var(--tn-bg);
+}
+html.tokyo-night ::-webkit-scrollbar-thumb {
+	background-color: var(--tn-dark3);
+}
+html.tokyo-night ::-webkit-scrollbar-track {
+	background: var(--caprine-scrollbar-track);
+}
+html.tokyo-night ::-webkit-scrollbar-track:hover {
+	background: var(--tn-bg-dark);
+}

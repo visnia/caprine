@@ -1,0 +1,126 @@
+/* Tokyo Night theme (https://github.com/enkia/tokyo-night-vscode-theme) on top
+of Messenger's dark mode.
+
+Like OLED and Catppuccin, only Messenger's design tokens are overridden, never
+its generated class names, and the signed-in root is matched through Caprine's
+page marker. Only dark-mode subtrees are restyled.
+
+Chat themes set their tokens inline on the conversation, so those few are
+overridden without !important (see the last rule) and the theme keeps them. */
+
+html.tokyo-night {
+	--tn-bg-dark1: #0c0e14;
+	--tn-bg-dark: #16161e;
+	--tn-bg: #1a1b26;
+	--tn-bg-highlight: #292e42;
+	--tn-fg-gutter: #3b4261;
+	--tn-terminal-black: #414868;
+	--tn-dark3: #545c7e;
+	--tn-comment: #565f89;
+	--tn-dark5: #737aa2;
+	--tn-fg-dark: #a9b1d6;
+	--tn-fg: #c0caf5;
+
+	--tn-blue0: #3d59a1;
+	--tn-blue: #7aa2f7;
+	--tn-cyan: #7dcfff;
+	--tn-teal: #73daca;
+	--tn-green: #9ece6a;
+	--tn-yellow: #e0af68;
+	--tn-orange: #ff9e64;
+	--tn-red: #f7768e;
+	--tn-magenta: #bb9af7;
+	--tn-purple: #9d7cd8;
+
+	/* Shadows barely show on a dark page, so floating surfaces are lifted. */
+	--tn-raised: var(--tn-bg-highlight);
+	/* The accent: buttons, switches, links in focus. */
+	--tn-accent: var(--tn-blue);
+}
+
+html.tokyo-night[data-caprine-page='app'],
+html.tokyo-night.__fb-dark-mode,
+html.tokyo-night .__fb-dark-mode {
+	/* The window frame behind the panels, matched by the title bar. */
+	--web-wash: var(--tn-bg-dark) !important;
+
+	--surface-background: var(--tn-bg) !important;
+	--card-background: var(--tn-bg) !important;
+	--card-background-flat: var(--tn-bg-dark) !important;
+	--messenger-card-background: var(--tn-bg) !important;
+	--messenger-reply-background: var(--tn-bg) !important;
+	--nav-bar-background: var(--tn-bg) !important;
+	--nav-bar-background-gradient: linear-gradient(to top, var(--tn-bg), color-mix(in srgb, var(--tn-bg) 90%, transparent), color-mix(in srgb, var(--tn-bg) 70%, transparent), color-mix(in srgb, var(--tn-bg) 40%, transparent), transparent) !important;
+	--nav-bar-background-gradient-wash: linear-gradient(to top, var(--tn-bg-dark), color-mix(in srgb, var(--tn-bg-dark) 90%, transparent), color-mix(in srgb, var(--tn-bg-dark) 70%, transparent), color-mix(in srgb, var(--tn-bg-dark) 40%, transparent), transparent) !important;
+	--input-background: var(--tn-bg) !important;
+	--input-background-disabled: var(--tn-bg-dark) !important;
+	--popover-background: var(--tn-raised) !important;
+	--popover-card-background: var(--tn-raised) !important;
+	--toast-background: var(--tn-raised) !important;
+	--overlay-alpha-80: color-mix(in srgb, var(--tn-bg-dark1) 80%, transparent) !important;
+	--tooltip-background: color-mix(in srgb, var(--tn-bg-dark1) 80%, transparent) !important;
+
+	/* Filled controls: the search box, composer, chips and grey buttons. */
+	--comment-background: var(--tn-bg-highlight) !important;
+	--comment-footer-background: var(--tn-fg-gutter) !important;
+	--search-input-background: var(--tn-bg-highlight) !important;
+	--text-input-bar-background: var(--tn-bg-highlight) !important;
+	--chip-background: var(--tn-bg-highlight) !important;
+	--secondary-button-background: var(--tn-bg-highlight) !important;
+	--secondary-button-background-floating: var(--tn-bg-highlight) !important;
+	--secondary-button-text: var(--tn-fg) !important;
+	--secondary-button-icon: var(--tn-fg) !important;
+	--disabled-button-background: var(--tn-bg-highlight) !important;
+	--wash: var(--tn-bg-highlight) !important;
+	--attachment-footer-background: var(--tn-bg-highlight) !important;
+
+	--divider: var(--tn-bg-highlight) !important;
+	--input-border-color: var(--tn-fg-gutter) !important;
+	--border-focused: var(--tn-dark5) !important;
+	--switch-inactive: var(--tn-fg-gutter) !important;
+	--hover-overlay: color-mix(in srgb, var(--tn-fg) 8%, transparent) !important;
+	--press-overlay: color-mix(in srgb, var(--tn-fg) 15%, transparent) !important;
+
+	--primary-text: var(--tn-fg) !important;
+	--secondary-text: var(--tn-fg-dark) !important;
+	--secondary-icon: var(--tn-fg-dark) !important;
+	--section-header-text: var(--tn-fg-dark) !important;
+	--list-cell-chevron: var(--tn-fg-dark) !important;
+	--placeholder-text: var(--tn-dark5) !important;
+	--placeholder-icon: var(--tn-dark5) !important;
+	--disabled-text: var(--tn-comment) !important;
+	--disabled-icon: var(--tn-comment) !important;
+	--disabled-button-text: var(--tn-comment) !important;
+	--text-input-outside-label: var(--tn-fg) !important;
+	--toast-text: var(--tn-fg) !important;
+	--blue-link: var(--tn-blue) !important;
+	--toast-text-link: var(--tn-blue) !important;
+
+	--accent: var(--tn-accent) !important;
+	--messenger-blue: var(--tn-accent) !important;
+	--switch-active: var(--tn-accent) !important;
+	--input-label-color-highlighted: var(--tn-accent) !important;
+	--progress-ring-blue-foreground: var(--tn-accent) !important;
+	--focus-ring-blue: var(--tn-accent) !important;
+	--primary-button-background: var(--tn-accent) !important;
+	--primary-button-text: var(--tn-bg) !important;
+	--primary-button-icon: var(--tn-bg) !important;
+	--highlight-bg: color-mix(in srgb, var(--tn-accent) 20%, transparent) !important;
+	--text-highlight: color-mix(in srgb, var(--tn-accent) 30%, transparent) !important;
+
+	--positive: var(--tn-green) !important;
+	--negative: var(--tn-red) !important;
+	--warning: var(--tn-yellow) !important;
+	--notification-badge: var(--tn-red) !important;
+}
+
+/* Inline chat-theme tokens outrank these; the selectors still outrank
+Messenger's own :root and mode rules. */
+html.tokyo-night[data-caprine-page='app'],
+html.tokyo-night.__fb-dark-mode,
+html.tokyo-night .__fb-dark-mode {
+	--primary-icon: var(--tn-fg);
+	--chat-incoming-message-bubble-background-color: var(--tn-bg-highlight);
+	/* Messenger's default is var(--accent), which is too light for white text. */
+	--chat-outgoing-message-bubble-background-color: var(--tn-blue0);
+}

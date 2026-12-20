@@ -62,6 +62,7 @@ const frames: Partial<Record<Settings['theme'], [string, string]>> = {
 	oled: ['#000000', '#e4e6eb'],
 	latte: ['#e6e9ef', '#4c4f69'],
 	mocha: ['#181825', '#cdd6f4'],
+	'tokyo-night': ['#16161e', '#c0caf5'],
 };
 
 export function installTitleBar(window: BrowserWindow, theme: () => Settings['theme']) {

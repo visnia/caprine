@@ -80,6 +80,20 @@
 	--caprine-shadow: 0 12px 40px rgb(0 0 0 / 45%);
 }
 
+/* Tokyo Night: the palette comes from css/tokyo-night.css on <html>. */
+.caprine-settings-launcher[data-caprine-theme='tokyo-night'],
+.caprine-settings-backdrop[data-caprine-theme='tokyo-night'] {
+	--caprine-accent: var(--tn-accent);
+	--caprine-panel: var(--tn-bg);
+	--caprine-surface: var(--tn-bg-highlight);
+	--caprine-surface-hover: var(--tn-fg-gutter);
+	--caprine-border: var(--tn-bg-highlight);
+	--caprine-text: var(--tn-fg);
+	--caprine-secondary-text: var(--tn-fg-dark);
+	--caprine-danger: var(--tn-red);
+	--caprine-shadow: 0 12px 40px rgb(0 0 0 / 45%);
+}
+
 html.caprine-settings-open {
 	overflow: hidden;
 }
