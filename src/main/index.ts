@@ -238,6 +238,23 @@ app.whenReady().then(() => {
 		contents.setZoomFactor(settings.zoomFactor);
 	});
 
+	// A crashed page would silently stop notifications while in the tray. One
+	// that keeps crashing is reloaded once a minute.
+	let crashedAt = -Infinity;
+	contents.on('render-process-gone', (_, {reason}) => {
+		if (reason === 'clean-exit' || quitting) return;
+		console.error('The Messenger page is gone:', reason);
+		const delay = Date.now() - crashedAt < 60_000 ? 60_000 : 1000;
+		crashedAt = Date.now();
+		clearTimeout(retry);
+		retry = setTimeout(() => {
+			if (window.isDestroyed()) return;
+			// Reloading the offline page would not retry Messenger.
+			if (contents.getURL().startsWith('data:')) void contents.loadURL(MESSENGER);
+			else contents.reload();
+		}, delay);
+	});
+
 	// A window that was never shown keeps the saved state, which it has not
 	// applied yet (a maximized one is maximized only once shown).
 	let shown = false;
