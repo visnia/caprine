@@ -93,7 +93,8 @@ app.whenReady().then(() => {
 		window.focus();
 	};
 	const quit = () => { quitting = true; app.quit(); };
-	app.on('second-instance', show);
+	// A second launch at login must not bring up a window that started hidden.
+	app.on('second-instance', (_, argv) => { if (!argv.includes('--autostart')) show(); });
 	app.on('web-contents-created', (_, created) => guard(created));
 	guard(contents);
 
@@ -259,7 +260,7 @@ app.whenReady().then(() => {
 
 	// Only the login entry passes --autostart; a manual launch shows the window.
 	// Minimized means hidden in the tray, or on the taskbar when closing quits.
-	const minimized = process.argv.includes('--autostart') && settings.launchAtLogin && settings.launchMinimized;
+	const minimized = process.argv.includes('--autostart') && settings.launchMinimized;
 	const hidden = minimized && !settings.quitOnWindowClose;
 	// maximize() also shows a hidden window, so one kept in the tray is
 	// maximized when it is first shown.
