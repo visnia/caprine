@@ -175,7 +175,6 @@ app.whenReady().then(() => {
 		if (action === 'checkUpdate') updater.check();
 		if (action === 'installUpdate') updater.install();
 		if (action === 'sourceCode') openExternal('https://github.com/visnia/caprine');
-		if (action === 'reportIssue') openExternal('https://github.com/visnia/caprine/issues');
 	});
 	on('unread', (count: unknown, badge: unknown) => {
 		if (!Number.isSafeInteger(count) || (count as number) < 0) return;

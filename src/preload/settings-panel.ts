@@ -175,7 +175,6 @@ export function initializeSettingsPanel(host: PanelHost) {
 	const help = section('Help & about');
 	help.append(element('p', 'caprine-settings-section-description', `caprine ${host.version}`));
 	action(help, 'Source code', 'github.com/visnia/caprine', 'Open', 'sourceCode');
-	action(help, 'Report an issue', 'Open the issue tracker.', 'Open', 'reportIssue');
 	const footer = element('footer', 'caprine-settings-footer');
 	for (const [label, name] of [['Relaunch Caprine', 'relaunch'], ['Quit', 'quit']] as const) {
 		const control = button(label);
