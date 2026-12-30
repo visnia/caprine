@@ -5,7 +5,7 @@ import path from 'node:path';
 import {MESSENGER, themeScheme, zoomStep, type MessageNotice, type Settings} from '../shared';
 import {createNotifier, type Click} from './notifications';
 import {changed, loadSettings, saveSettings, setLaunchAtLogin} from './settings';
-import {installTitleBar, titleBarHeight, titleBarOptions} from './title-bar';
+import {installTitleBar, titleBarHeight, titleBarOptions, windowRadius} from './title-bar';
 import {createTray} from './tray';
 import {createUpdater} from './updates';
 import {configureSession, guard, isMessenger, openExternal} from './web';
@@ -73,6 +73,10 @@ app.whenReady().then(() => {
 		const [width = 0, height = 0] = window.getContentSize();
 		const top = window.isFullScreen() ? 0 : titleBarHeight;
 		view.setBounds({x: 0, y: top, width, height: height - top});
+		// Electron rounds the window's own page but not child views, whose square
+		// corners would cover the window's bottom ones. The view's top corners
+		// show the title bar page behind them, in the same colour.
+		view.setBorderRadius(window.isMaximized() || window.isFullScreen() ? 0 : windowRadius);
 	};
 	for (const event of ['resize', 'maximize', 'unmaximize', 'enter-full-screen', 'leave-full-screen']) window.on(event as 'resize', layout);
 	layout();

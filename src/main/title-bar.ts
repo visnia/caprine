@@ -7,6 +7,8 @@ import path from 'node:path';
 import type {Settings} from '../shared';
 
 export const titleBarHeight = 32;
+// The corner radius Electron gives frameless windows on Linux; Windows 11 uses the same.
+export const windowRadius = 8;
 // Windows keeps its native caption buttons (and snap layouts). Elsewhere the
 // buttons are drawn here in the same plain style; Electron's own look out of
 // place on Linux desktops.
